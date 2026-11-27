@@ -153,12 +153,37 @@ async function fetchData(){
   if (r.ok) return r.json();
   throw new Error("データを取得できませんでした（" + r.status + "）");
 }
+/* The owner publishes YouTube by hand; the data is rebuilt once a day. On every open, ask YouTube's
+   public oEmbed endpoint (200 = watchable, 401/403/404 = still private) and drop videos published since. */
+async function liveYoutubeCheck(){
+  let changed = false;
+  for (const c of DATA.channels) {
+    for (const iss of c.issues.filter((i)=>i.kind==="unpublished")) {
+      const still = [];
+      await Promise.all(iss.ids.map(async (id)=>{
+        const v = c.videos.find((x)=>x.id===id), yt = v && v.posts.youtube, m = yt && /shorts\/([\w-]+)/.exec(yt.link||"");
+        let live = false;
+        if (m) try {
+          const r = await fetch("https://www.youtube.com/oembed?format=json&url=" + encodeURIComponent("https://www.youtube.com/watch?v=" + m[1]), {cache:"no-store"});
+          live = r.ok;
+        } catch (e) { /* offline: keep it listed */ }
+        if (live) { yt.privacy = "public"; changed = true; } else still.push(id);
+      }));
+      if (still.length === iss.ids.length) continue;
+      iss.ids = iss.ids.filter((id)=>still.includes(id));
+      const names = iss.ids.slice(0,3).map((id)=>{ const v=c.videos.find((x)=>x.id===id); return (v&&v.title||id).replace(" #Shorts",""); }).join("、");
+      iss.text = `YouTube 未公開 ${iss.ids.length} 本（Studio で公開待ち）: ${names}` + (iss.ids.length>3?` ほか ${iss.ids.length-3} 本`:"");
+    }
+    c.issues = c.issues.filter((i)=>i.kind!=="unpublished" || i.ids.length);
+  }
+  if (changed) render();
+}
 let sessionPw = null, rememberKey = true;
 async function load(){
   try {
     DATA = await fetchData();
     $("#lock").classList.add("hidden"); $("#app").classList.remove("hidden");
-    setupFilters(); render();
+    setupFilters(); render(); liveYoutubeCheck();
   } catch (e) {
     if (e.message === "locked" || e.name === "OperationError") {
       if (e.name === "OperationError") { store.set("dash_key", null); sessionPw = null; $("#lockmsg").textContent = "暗証番号が違います（または番号が変更されました）"; }
@@ -390,7 +415,8 @@ let y0 = null, pulled = 0;
 addEventListener("touchstart",(e)=>{ y0 = scrollY<=0 ? e.touches[0].clientY : null; },{passive:true});
 addEventListener("touchmove",(e)=>{ if(y0==null) return; pulled=Math.max(0,e.touches[0].clientY-y0); $("#ptr").style.height=Math.min(50,pulled/2)+"px"; $("#ptr").textContent = pulled>120?"↻ 離すと更新":"↓ 引っぱって更新"; },{passive:true});
 addEventListener("touchend",async()=>{ if(y0!=null&&pulled>120){ $("#ptr").textContent="更新中…"; await load(); } y0=null; pulled=0; $("#ptr").style.height="0"; });
-document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible" && DATA && Date.now()-Date.parse(DATA.generated_at)>6*36e5) load(); });
+document.addEventListener("visibilitychange",()=>{ if(document.visibilityState!=="visible" || !DATA) return;
+  if (Date.now()-Date.parse(DATA.generated_at)>6*36e5) load(); else liveYoutubeCheck(); });
 
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(()=>{});
 load();
