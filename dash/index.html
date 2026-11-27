@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="実績">
+<meta name="theme-color" content="#0f172a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>ショート実績</title>
+<style>
+:root{--bg:#f4f6fa;--card:#fff;--fg:#0f172a;--muted:#64748b;--line:#e2e8f0;--accent:#2563eb;--good:#16a34a;--bad:#dc2626;--warn:#d97706;--chip:#eef2f7;
+--yt:#e11d48;--ig:#c026d3;--fb:#2563eb;--th:#475569;--tt:#0d9488}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0b1120;--card:#141c2f;--fg:#e5e7eb;--muted:#94a3b8;--line:#25304a;--accent:#60a5fa;--good:#4ade80;--bad:#f87171;--warn:#fbbf24;--chip:#1e293b;
+--yt:#fb7185;--ig:#e879f9;--fb:#60a5fa;--th:#cbd5e1;--tt:#2dd4bf}}
+:root[data-theme=dark]{--bg:#0b1120;--card:#141c2f;--fg:#e5e7eb;--muted:#94a3b8;--line:#25304a;--accent:#60a5fa;--good:#4ade80;--bad:#f87171;--warn:#fbbf24;--chip:#1e293b;
+--yt:#fb7185;--ig:#e879f9;--fb:#60a5fa;--th:#cbd5e1;--tt:#2dd4bf}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;overflow-x:hidden}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:calc(env(safe-area-inset-top) + 8px) 16px 8px;border-bottom:1px solid var(--line)}
+header h1{font-size:17px;margin:0;display:flex;justify-content:space-between;align-items:center;gap:8px}
+header small{color:var(--muted);font-weight:400;font-size:12px}
+.filters{display:flex;gap:6px;margin-top:8px;overflow-x:auto;scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+select,button,input{font:inherit;color:var(--fg)}
+select{background:var(--chip);border:0;border-radius:999px;padding:6px 8px;flex:0 0 auto;font-size:13px;max-width:150px}
+button{background:var(--chip);border:0;border-radius:10px;padding:8px 12px;cursor:pointer}
+button.primary{background:var(--accent);color:#fff}
+main{padding:12px 16px calc(80px + env(safe-area-inset-bottom));max-width:860px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:12px}
+.card h2{font-size:15px;margin:0 0 8px;display:flex;justify-content:space-between;gap:8px}
+.card h2 small{color:var(--muted);font-weight:400;font-size:12px}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
+@media (min-width:600px){.kpis{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.kpi b{display:block;font-size:22px;font-variant-numeric:tabular-nums}
+.kpi span{color:var(--muted);font-size:12px}
+.up{color:var(--good)}.down{color:var(--bad)}.muted{color:var(--muted)}
+.issue{display:flex;gap:8px;padding:6px 0;border-top:1px solid var(--line);font-size:14px;overflow-wrap:anywhere}
+.issue:first-of-type{border-top:0}
+.dot{width:8px;height:8px;border-radius:50%;margin-top:7px;flex:0 0 8px}
+.lv-error .dot{background:var(--bad)}.lv-warn .dot{background:var(--warn)}.lv-info .dot{background:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:4px}
+.chip{background:var(--chip);border-radius:999px;padding:2px 8px;font-size:12px;white-space:nowrap}
+.pf{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.video{border-top:1px solid var(--line);padding:10px 0}
+.video:first-child{border-top:0}
+.video .t{font-weight:600;font-size:14px}
+.video .meta{color:var(--muted);font-size:12px;margin:2px 0 6px}
+.score{font-weight:700;border-radius:8px;padding:0 6px;font-size:12px}
+.s-good{background:#16a34a22;color:var(--good)}.s-mid{background:#d9770622;color:var(--warn)}.s-bad{background:#dc262622;color:var(--bad)}
+table{width:100%;border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums}
+th,td{padding:4px 4px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+.scroll{overflow-x:auto}
+table.wrap td{white-space:normal}
+.bar{height:8px;background:var(--chip);border-radius:99px;overflow:hidden;margin:4px 0 2px}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:99px}
+svg{display:block;width:100%;height:auto}
+svg text{fill:var(--muted);font-size:10px}
+.legend{display:flex;flex-wrap:wrap;gap:8px;font-size:12px;color:var(--muted);margin-top:4px}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav button{flex:1;background:none;border-radius:0;padding:10px 0 8px;font-size:12px;color:var(--muted)}
+nav button.on{color:var(--accent);font-weight:700}
+nav button i{display:block;font-style:normal;font-size:18px;line-height:1.2}
+#ptr{height:0;overflow:hidden;text-align:center;color:var(--muted);font-size:12px;transition:height .15s}
+#lock{max-width:420px;margin:15vh auto 0;padding:16px}
+#lock input{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--card);margin:8px 0}
+.seg{display:flex;gap:4px;margin-bottom:8px}.seg button{flex:1;padding:6px;font-size:13px}.seg button.on{background:var(--accent);color:#fff}
+details summary{cursor:pointer;list-style:none}
+details summary::-webkit-details-marker{display:none}
+a{color:var(--accent)}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div id="lock" class="hidden">
+  <h2>ショート実績ダッシュボード</h2>
+  <p class="muted">暗証番号を入力してください（データはこの端末の中で復号されます。初回は数秒かかります）。</p>
+  <form id="lockform"><input id="pw" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="暗証番号（英数字・大文字小文字を区別）">
+  <label class="muted"><input id="remember" type="checkbox" checked style="width:auto"> この端末で記憶する</label><br><br>
+  <button class="primary" type="submit">開く</button> <span id="lockmsg" class="down"></span></form>
+</div>
+<div id="app" class="hidden">
+<header>
+  <h1>ショート実績 <small><span id="updated"></span> <button id="lockbtn" title="この端末の鍵を消す（ロック）" style="padding:2px 8px;font-size:12px">🔒</button></small></h1>
+  <div class="filters">
+    <select id="f-ch"></select>
+    <select id="f-pf"></select>
+    <select id="f-range"><option value="7">7日</option><option value="30" selected>30日</option><option value="90">90日</option><option value="0">全期間</option></select>
+    <select id="f-theme"><option value="">自動</option><option value="light">ライト</option><option value="dark">ダーク</option></select>
+  </div>
+</header>
+<div id="ptr">↓ 引っぱって更新</div>
+<main id="view"></main>
+<nav>
+  <button data-tab="home" class="on"><i>◎</i>ホーム</button>
+  <button data-tab="videos"><i>▶</i>動画</button>
+  <button data-tab="analysis"><i>▤</i>分析</button>
+  <button data-tab="plan"><i>◷</i>予定・収益</button>
+</nav>
+</div>
+<script>
+"use strict";
+const PF = {youtube:["YouTube","--yt"],instagram:["Instagram","--ig"],facebook:["Facebook","--fb"],threads:["Threads","--th"],tiktok:["TikTok","--tt"]};
+const CP = ["24h","72h","7d"];
+const RUBRIC = {hook:15,script:20,accuracy:15,visual:15,audio:10,subtitles:10,retention:10,originality:5};
+const RUBRIC_JA = {hook:"冒頭",script:"脚本",accuracy:"正確性",visual:"映像",audio:"音声",subtitles:"字幕",retention:"維持",originality:"独自性"};
+let DATA = null, TAB = "home";
+const F = {ch:"all", pf:"all", range:30};
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const nf = (n) => n == null ? "未計測" : Number(n).toLocaleString("ja-JP");
+const col = (p) => `var(${PF[p][1]})`;
+const store = {get(k){try{return localStorage.getItem(k)}catch(e){return null}}, set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
+const jst = (iso, withTime=true) => { if(!iso) return "—"; const d = new Date(iso); return d.toLocaleString("ja-JP",{timeZone:"Asia/Tokyo",month:"numeric",day:"numeric",...(withTime?{hour:"2-digit",minute:"2-digit"}:{})}); };
+const dayKey = (d) => new Date(d).toLocaleDateString("sv-SE",{timeZone:"Asia/Tokyo"});
+const median = (a) => { if(!a.length) return null; const s=[...a].sort((x,y)=>x-y), m=s.length>>1; return s.length%2?s[m]:(s[m-1]+s[m])/2; };
+
+/* ---------- data loading / decryption ---------- */
+const b64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+const tob64 = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf)));
+/* The PIN is never stored: the slow PBKDF2 runs once, and only the derived AES key is cached for this salt/iter. */
+async function keyFor(blob){
+  const tag = blob.salt + ":" + blob.iter;
+  try { const c = JSON.parse(store.get("dash_key")||"null"); if (c && c.tag === tag) return crypto.subtle.importKey("raw", b64(c.k), "AES-GCM", false, ["decrypt"]); } catch(e){}
+  if (!sessionPw) throw new Error("locked");
+  const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(sessionPw), "PBKDF2", false, ["deriveKey"]);
+  const key = await crypto.subtle.deriveKey({name:"PBKDF2", salt:b64(blob.salt), iterations:blob.iter, hash:"SHA-256"}, base, {name:"AES-GCM", length:256}, true, ["decrypt"]);
+  pendingKey = {tag, k: tob64(await crypto.subtle.exportKey("raw", key))};
+  return key;
+}
+let pendingKey = null;
+async function decrypt(blob){
+  const key = await keyFor(blob);
+  const pt = await crypto.subtle.decrypt({name:"AES-GCM", iv:b64(blob.iv)}, key, b64(blob.ct));
+  if (pendingKey && rememberKey) store.set("dash_key", JSON.stringify(pendingKey));
+  pendingKey = null; sessionPw = null;
+  return JSON.parse(new TextDecoder().decode(pt));
+}
+async function fetchData(){
+  const bust = "?t=" + Date.now();
+  let r = await fetch("data.enc.json" + bust, {cache:"no-store"});
+  if (r.ok) {
+    return await decrypt(await r.json());
+  }
+  r = await fetch("data.json" + bust, {cache:"no-store"});
+  if (r.ok) return r.json();
+  throw new Error("データを取得できませんでした（" + r.status + "）");
+}
+let sessionPw = null, rememberKey = true;
+async function load(){
+  try {
+    DATA = await fetchData();
+    $("#lock").classList.add("hidden"); $("#app").classList.remove("hidden");
+    setupFilters(); render();
+  } catch (e) {
+    if (e.message === "locked" || e.name === "OperationError") {
+      if (e.name === "OperationError") { store.set("dash_key", null); sessionPw = null; $("#lockmsg").textContent = "暗証番号が違います（または番号が変更されました）"; }
+      $("#app").classList.add("hidden"); $("#lock").classList.remove("hidden");
+    } else { $("#app").classList.remove("hidden"); $("#view").innerHTML = `<div class="card down">${esc(e.message)}</div>`; }
+  }
+}
+$("#lockform").addEventListener("submit", (ev) => {
+  ev.preventDefault();
+  const pw = $("#pw").value; if (!pw) return;
+  sessionPw = pw; rememberKey = $("#remember").checked;
+  $("#lockmsg").textContent = "復号中…"; load();
+});
+
+/* ---------- selectors ---------- */
+const chans = () => DATA.channels.filter((c) => F.ch === "all" || c.key === F.ch);
+const pfs = () => DATA.platforms.filter((p) => F.pf === "all" || p === F.pf);
+const since = () => F.range ? Date.now() - F.range * 864e5 : 0;
+function firstPosted(v){ const t = Object.values(v.posts).map((p) => p.posted_at).filter(Boolean).sort()[0]; return t || v.rendered_at; }
+function videos(){
+  const out = [];
+  for (const c of chans()) for (const v of c.videos) {
+    const t = firstPosted(v);
+    if (F.range && (!t || Date.parse(t) < since())) continue;
+    if (F.pf !== "all" && !v.posts[F.pf]) continue;
+    out.push({...v, ch:c});
+  }
+  return out.sort((a,b) => (firstPosted(b)||"").localeCompare(firstPosted(a)||""));
+}
+function latest(post){ if(!post||!post.metrics) return null; for (const cp of ["7d","72h","24h"]) if (post.metrics[cp]) return {cp, m:post.metrics[cp]}; return null; }
+function val(post, key, cp){ if(!post||!post.metrics) return null; if (cp) return post.metrics[cp]?.[key] ?? null; const l = latest(post); return l ? (l.m[key] ?? null) : null; }
+function sumVideo(v, key, cp){ let s = null; for (const p of pfs()) { const x = val(v.posts[p], key, cp); if (x != null) s = (s||0) + x; } return s; }
+/** value of a metric as known at time t (last checkpoint collected before t) */
+function valAt(post, key, t){ let best=null, bt=""; for (const cp of CP){ const m = post?.metrics?.[cp]; if (m && m[key]!=null && m.collected_at && Date.parse(m.collected_at) <= t && m.collected_at > bt){best=m[key]; bt=m.collected_at;} } return best; }
+function totalAt(key, t, vids){ let s=0; for (const v of vids) for (const p of pfs()) s += valAt(v.posts[p], key, t) || 0; return s; }
+function allVideos(){ const out=[]; for (const c of chans()) for (const v of c.videos) out.push({...v, ch:c}); return out; }
+function followerSeries(){
+  // {platform: [[date, followers summed over selected channels]]}
+  const m = {};
+  for (const c of chans()) for (const r of c.accounts) {
+    if (r.followers == null || !(F.pf === "all" || r.platform === F.pf)) continue;
+    ((m[r.platform] ||= {})[r.date] ||= {})[c.key] = r.followers;
+  }
+  const out = {};
+  for (const [p, byDate] of Object.entries(m)) {
+    const dates = Object.keys(byDate).sort(); const last = {};
+    out[p] = dates.map((d) => { Object.assign(last, byDate[d]); return [d, Object.values(last).reduce((a,b)=>a+b,0)]; });
+  }
+  return out;
+}
+const scoreCls = (s) => s == null ? "" : s >= 85 ? "s-good" : s >= 70 ? "s-mid" : "s-bad";
+
+/* ---------- tiny SVG charts ---------- */
+const W = 340;
+function nice(m){ const e=Math.pow(10,Math.floor(Math.log10(Math.max(1,m)))); for (const k of [1,2,2.5,5,10]) if (k*e>=m) return k*e; return 10*e; }
+function axis(maxY, H, pad){ const ticks=[0, maxY/2, maxY]; return ticks.map((t)=>{const y=H-pad-(t/maxY)*(H-pad-8);return `<line x1="30" x2="${W}" y1="${y}" y2="${y}" stroke="var(--line)"/><text x="26" y="${y+3}" text-anchor="end">${t>=1e4?(t/1e4).toFixed(1)+"万":Math.round(t)}</text>`}).join(""); }
+function stackedBars(labels, series, H=150){
+  const pad=18, n=labels.length||1, bw=(W-34)/n;
+  const tot = labels.map((_,i)=>series.reduce((a,s)=>a+(s.data[i]||0),0)); const maxY=nice(Math.max(1,...tot));
+  let g=axis(maxY,H,pad);
+  labels.forEach((l,i)=>{ let y=H-pad; for (const s of series){ const v=s.data[i]||0; if(!v) continue; const h=v/maxY*(H-pad-8); y-=h; g+=`<rect x="${32+i*bw+1}" y="${y}" width="${Math.max(1,bw-2)}" height="${h}" fill="${s.color}" rx="2"><title>${esc(l)} ${esc(s.name)}: ${nf(v)}</title></rect>`; }
+    if (n<=10 || i%Math.ceil(n/8)===0) g+=`<text x="${32+i*bw+bw/2}" y="${H-4}" text-anchor="middle">${esc(l.slice(5))}</text>`; });
+  return `<svg viewBox="0 0 ${W} ${H}" role="img">${g}</svg>`;
+}
+function lines(series, H=140){
+  const pad=18; const xs=[...new Set(series.flatMap((s)=>s.data.map((d)=>d[0])))].sort(); if(!xs.length) return `<p class="muted">データなし</p>`;
+  const maxY=nice(Math.max(1,...series.flatMap((s)=>s.data.map((d)=>d[1])))); const X=(x)=>32+(xs.length<2?0.5:xs.indexOf(x)/(xs.length-1))*(W-40), Y=(v)=>H-pad-v/maxY*(H-pad-8);
+  let g=axis(maxY,H,pad);
+  for (const s of series){ g+=`<polyline fill="none" stroke="${s.color}" stroke-width="2" points="${s.data.map((d)=>X(d[0])+","+Y(d[1])).join(" ")}"/>`; const l=s.data[s.data.length-1]; if(l) g+=`<circle cx="${X(l[0])}" cy="${Y(l[1])}" r="3" fill="${s.color}"><title>${esc(s.name)} ${l[0]}: ${nf(l[1])}</title></circle>`; }
+  [xs[0], xs[xs.length-1]].forEach((x,i)=>{ g+=`<text x="${X(x)}" y="${H-4}" text-anchor="${i?"end":"start"}">${esc(x.slice(5))}</text>`; });
+  return `<svg viewBox="0 0 ${W} ${H}" role="img">${g}</svg>`;
+}
+function hbars(rows){ // rows: [{label, value, color, note}]
+  const max=Math.max(1,...rows.map((r)=>r.value||0));
+  return rows.map((r)=>`<div style="margin:6px 0"><div style="display:flex;justify-content:space-between;font-size:13px"><span>${r.label}</span><span>${r.value==null?'<span class="muted">未計測</span>':nf(r.value)}${r.note?` <span class="muted">${r.note}</span>`:""}</span></div><div class="bar"><i style="width:${(r.value||0)/max*100}%;background:${r.color||"var(--accent)"}"></i></div></div>`).join("");
+}
+function scatter(points, H=170){ // [{x,y,label,color}]
+  if (!points.length) return `<p class="muted">審査点と計測値がそろった動画がまだありません</p>`;
+  const pad=18, xs=points.map((p)=>p.x), x0=Math.min(60,...xs), x1=Math.max(100,...xs), maxY=nice(Math.max(1,...points.map((p)=>p.y)));
+  const X=(x)=>32+(x-x0)/(x1-x0)*(W-40), Y=(v)=>H-pad-v/maxY*(H-pad-8);
+  let g=axis(maxY,H,pad);
+  for (const t of [x0, 85, x1]) g+=`<text x="${X(t)}" y="${H-4}" text-anchor="middle">${t}点</text>`;
+  g+=`<line x1="${X(85)}" x2="${X(85)}" y1="8" y2="${H-pad}" stroke="var(--line)" stroke-dasharray="3 3"/>`;
+  for (const p of points) g+=`<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="5" fill="${p.color}" fill-opacity=".75"><title>${esc(p.label)}: ${p.x}点 / ${nf(p.y)}回</title></circle>`;
+  return `<svg viewBox="0 0 ${W} ${H}" role="img">${g}</svg>`;
+}
+const legend = (items) => `<div class="legend">${items.map(([n,c])=>`<span><i class="pf" style="background:${c}"></i>${esc(n)}</span>`).join("")}</div>`;
+
+/* ---------- views ---------- */
+function issuesCard(){
+  const iss = chans().flatMap((c)=>c.issues.map((i)=>({...i, ch:c}))).filter((i)=>F.pf==="all"||!i.platform||i.platform===F.pf);
+  const order={error:0,warn:1,info:2}; iss.sort((a,b)=>order[a.level]-order[b.level]);
+  const n = iss.filter((i)=>i.level!=="info").length;
+  return `<div class="card"><h2>要対応 <small>${n ? `<span class="down">${n}件</span>` : '<span class="up">問題なし</span>'}</small></h2>
+  ${iss.length ? iss.slice(0,12).map((i)=>`<div class="issue lv-${i.level}"><span class="dot"></span><div>${esc(i.text)} <span class="muted">${chans().length>1?"· "+esc(i.ch.name.slice(0,8)):""}</span></div></div>`).join("") + (iss.length>12?`<p class="muted">ほか ${iss.length-12} 件</p>`:"") : '<p class="muted">失敗・保留・投稿エラーはありません</p>'}</div>`;
+}
+function kpis(){
+  const all = allVideos(), now = Date.now(), day = 864e5;
+  const v0 = totalAt("views", now, all), v1 = totalAt("views", now-day, all);
+  const l0 = totalAt("likes", now, all), l1 = totalAt("likes", now-day, all);
+  const c0 = totalAt("comments", now, all), c1 = totalAt("comments", now-day, all);
+  const fs = followerSeries(); let f0=0, f1=0;
+  for (const s of Object.values(fs)) { if(!s.length) continue; f0 += s[s.length-1][1]; f1 += (s.length>1 ? s[s.length-2][1] : s[s.length-1][1]); }
+  const d = (a,b) => { const x=a-b; return x ? `<span class="${x>0?"up":"down"}">${x>0?"+":""}${nf(x)}</span> 前日比` : '<span class="muted">±0 前日比</span>'; };
+  const k = (label, a, b) => `<div class="kpi"><span>${label}</span><b>${nf(a)}</b><span>${d(a,b)}</span></div>`;
+  return `<div class="kpis">${k("累計再生（計測値）",v0,v1)}${k("フォロワー合計",f0,f1)}${k("いいね",l0,l1)}${k("コメント",c0,c1)}</div>`;
+}
+function dailyCard(){
+  const all = allVideos(), labels=[];
+  const first = Math.min(Date.now(), ...all.flatMap((v)=>Object.values(v.posts).map((p)=>Date.parse(p.posted_at)||Infinity)));
+  const days = Math.max(3, Math.min(F.range||90, 90, Math.ceil((Date.now()-first)/864e5)+1)), ser = pfs().map((p)=>({name:PF[p][0], color:col(p), data:[], p}));
+  const end = new Date(); end.setHours(23,59,59,999);
+  for (let i=days-1;i>=0;i--){ const t=end.getTime()-i*864e5; labels.push(dayKey(t));
+    for (const s of ser){ let a=0,b=0; for (const v of all){ a+=valAt(v.posts[s.p],"views",t)||0; b+=valAt(v.posts[s.p],"views",t-864e5)||0; } s.data.push(Math.max(0,a-b)); } }
+  return `<div class="card"><h2>日別の再生増加 <small>24h/72h/7d 計測時点の差分</small></h2>${stackedBars(labels, ser)}${legend(ser.map((s)=>[s.name,s.color]))}
+  <p class="muted" style="font-size:11px;margin:4px 0 0">各動画は投稿24h・72h・7d後に計測するため、増加は計測した日にまとめて出ます。</p></div>`;
+}
+function platformCard(){
+  const vids = videos();
+  const rows = pfs().map((p)=>{ let v=null, eng=0, n=0; for (const x of vids){ const post=x.posts[p]; if(!post) continue; n++; const vv=val(post,"views"); if(vv!=null){ v=(v||0)+vv; eng+=(val(post,"likes")||0)+(val(post,"comments")||0)+(val(post,"shares")||0)+(val(post,"saves")||0); } }
+    return {label:`<i class="pf" style="background:${col(p)}"></i>${PF[p][0]} <span class="muted">${n}本</span>`, value:v, color:col(p), note: v ? `反応率 ${(eng/v*100).toFixed(1)}%` : ""}; });
+  return `<div class="card"><h2>媒体別の再生 <small>期間内に投稿した動画</small></h2>${hbars(rows)}</div>`;
+}
+function followersCard(){
+  const fs = followerSeries();
+  const ser = Object.entries(fs).map(([p,d])=>({name:PF[p]?.[0]||p, color:PF[p]?col(p):"var(--muted)", data:d.filter(([dt])=>!F.range||Date.parse(dt)>=since()-864e5)}));
+  return `<div class="card"><h2>フォロワー推移</h2>${lines(ser)}${legend(ser.map((s)=>[`${s.name} ${nf(s.data.at(-1)?.[1])}`, s.color]))}</div>`;
+}
+function topBottom(){
+  const vids = videos().map((v)=>({v, views:sumVideo(v,"views")})).filter((x)=>x.views!=null).sort((a,b)=>b.views-a.views);
+  const row = (x) => `<div class="issue"><div style="flex:1">${esc(x.v.title||x.v.id)}<div class="muted" style="font-size:12px">${jst(firstPosted(x.v),false)} · ${esc(x.v.ch.name.slice(0,8))}${x.v.review?` · 審査 ${x.v.review.total}点`:""}</div></div><b>${nf(x.views)}</b></div>`;
+  if (!vids.length) return "";
+  return `<div class="card"><h2>上位 <small>再生数（媒体合計）</small></h2>${vids.slice(0,5).map(row).join("")}</div>
+  ${vids.length>5?`<div class="card"><h2>下位 <small>改善候補（新しい動画は計測途中）</small></h2>${vids.slice(-3).reverse().map(row).join("")}</div>`:""}`;
+}
+function home(){ return issuesCard() + kpis() + dailyCard() + platformCard() + followersCard() + topBottom(); }
+
+function growthTag(v){
+  let a=0,b=0; for (const p of pfs()){ const x=val(v.posts[p],"views","24h"), y=val(v.posts[p],"views","72h"); if(x!=null&&y!=null){a+=x;b+=y;} }
+  if (!a) return ""; const r=b/a; return r>=1.6?'<span class="chip up">後伸び</span>':r<1.15?'<span class="chip">初速型</span>':"";
+}
+let SORT = "new";
+function videoRow(v){
+  const chips = pfs().filter((p)=>v.posts[p]).map((p)=>{ const post=v.posts[p], vv=val(post,"views"); return `<span class="chip"><i class="pf" style="background:${col(p)}"></i>${nf(vv)}</span>`; }).join("");
+  const r = v.review;
+  const keys = ["views","likes","comments","shares","saves","avg_view_percentage"];
+  const kj = {views:"再生",likes:"いいね",comments:"コメ",shares:"シェア",saves:"保存",avg_view_percentage:"視聴率%"};
+  const tables = pfs().filter((p)=>v.posts[p]).map((p)=>{ const post=v.posts[p];
+    return `<div style="margin-top:8px"><b style="font-size:13px"><i class="pf" style="background:${col(p)}"></i>${PF[p][0]}</b> <span class="muted" style="font-size:12px">${esc(post.status||"")} · ${jst(post.posted_at)}${post.privacy?` · ${esc(post.privacy)}`:""}</span> ${post.link?`<a href="${esc(post.link)}" target="_blank" rel="noopener noreferrer">開く</a>`:""}
+    ${post.error?`<div class="down" style="font-size:12px">${esc(String(post.error).slice(0,160))}</div>`:""}
+    ${!post.metrics||!Object.keys(post.metrics).length ? `<div class="muted" style="font-size:12px">未計測${p==="facebook"||p==="tiktok"?"（この媒体は数値を自動取得していません）":"（投稿24h後に計測）"}</div>` : `<div class="scroll"><table><tr><th></th>${keys.map((k)=>`<th>${kj[k]}</th>`).join("")}</tr>${CP.map((cp)=>`<tr><td>${cp}</td>${keys.map((k)=>`<td>${post.metrics?.[cp]?.[k]!=null?nf(post.metrics[cp][k]):'<span class="muted">—</span>'}</td>`).join("")}</tr>`).join("")}</table></div>`}</div>`; }).join("");
+  const rv = r ? `<div style="margin-top:8px;font-size:12px">${Object.entries(RUBRIC).map(([k,m])=>`<span class="chip">${RUBRIC_JA[k]} ${r.scores?.[k]??"—"}/${m}</span>`).join(" ")}${r.rounds>1?` <span class="muted">審査${r.rounds}回</span>`:""}</div>` : "";
+  return `<details class="video"><summary><div class="t">${esc(v.title||v.id)}</div>
+  <div class="meta">${jst(firstPosted(v))} · ${esc(v.ch.name.slice(0,8))} · ${v.duration_sec?Math.round(v.duration_sec)+"秒":""} ${r?`<span class="score ${scoreCls(r.total)}">${r.total}点</span>`:""} ${growthTag(v)}</div>
+  <div class="chips">${chips||'<span class="muted">未投稿</span>'}</div></summary>${rv}${tables}</details>`;
+}
+function videosView(){
+  let vs = videos();
+  const key = {new:null, views:(v)=>sumVideo(v,"views")??-1, score:(v)=>v.review?.total??-1, likes:(v)=>sumVideo(v,"likes")??-1}[SORT];
+  if (key) vs = vs.sort((a,b)=>key(b)-key(a));
+  return `<div class="seg">${[["new","新しい順"],["views","再生"],["likes","いいね"],["score","審査点"]].map(([k,l])=>`<button data-sort="${k}" class="${SORT===k?"on":""}">${l}</button>`).join("")}</div>
+  <div class="card">${vs.length?vs.map(videoRow).join(""):'<p class="muted">この条件の動画はありません</p>'}</div>`;
+}
+function groupTable(field, label){
+  const g = {};
+  for (const v of videos()){ const x=sumVideo(v,"views","24h"); if(x==null) continue; (g[v[field]??"未設定"] ||= []).push(x); }
+  const rows = Object.entries(g).sort((a,b)=>median(b[1])-median(a[1]));
+  if (!rows.length) return "";
+  return `<div class="card"><h2>${label}別 <small>24h再生の中央値</small></h2><div class="scroll"><table><tr><th>${label}</th><th>本数</th><th>中央値</th><th></th></tr>
+  ${rows.map(([k,a])=>`<tr><td style="white-space:normal">${esc(k)}</td><td>${a.length}</td><td>${nf(Math.round(median(a)))}</td><td class="muted">${a.length<5?"判断保留":""}</td></tr>`).join("")}</table></div></div>`;
+}
+function analysis(){
+  const vids = videos();
+  const pts = vids.filter((v)=>v.review?.total!=null).map((v)=>({x:v.review.total, y:sumVideo(v,"views","24h"), label:v.title||v.id, color: v.ch.key==="zunda"?"var(--tt)":"var(--ig)"})).filter((p)=>p.y!=null);
+  const avg = {}; let n=0;
+  for (const v of vids) if (v.review?.scores){ n++; for (const k in RUBRIC) avg[k]=(avg[k]||0)+(v.review.scores[k]||0); }
+  const rub = n ? hbars(Object.entries(RUBRIC).map(([k,m])=>({label:`${RUBRIC_JA[k]}（満点${m}）`, value:Math.round(avg[k]/n/m*100), note:"%"}))) :'<p class="muted">審査データなし</p>';
+  // same video, different platforms (24h views)
+  const cross = vids.filter((v)=>pfs().filter((p)=>val(v.posts[p],"views","24h")!=null).length>=2).slice(0,8);
+  const crossT = cross.length ? `<div class="card"><h2>同じ動画の媒体比較 <small>24h再生</small></h2><div class="scroll"><table><tr><th>動画</th>${pfs().map((p)=>`<th><i class="pf" style="background:${col(p)}"></i></th>`).join("")}</tr>
+  ${cross.map((v)=>`<tr><td style="max-width:140px;overflow:hidden;text-overflow:ellipsis">${esc((v.title||v.id).slice(0,18))}</td>${pfs().map((p)=>`<td>${val(v.posts[p],"views","24h")!=null?nf(val(v.posts[p],"views","24h")):'<span class="muted">—</span>'}</td>`).join("")}</tr>`).join("")}</table></div></div>` : "";
+  return `<div class="card"><h2>審査点と実際の再生 <small>24h・媒体合計</small></h2>${scatter(pts)}${legend([["ずんだ","var(--tt)"],["深夜","var(--ig)"]])}
+  <p class="muted" style="font-size:11px;margin:4px 0 0">点線＝合格ライン85点。審査点が高いのに伸びない動画は審査基準の見直し候補。</p></div>
+  <div class="card"><h2>審査項目の平均 <small>${n}本・満点に対する%</small></h2>${rub}</div>
+  ${crossT}${groupTable("length","尺")}${groupTable("structure","台本構成")}${groupTable("genre","ジャンル")}`;
+}
+function planView(){
+  let h = "";
+  for (const c of chans()){
+    const rows = c.schedule.filter((s)=>F.pf==="all"||s.platform===F.pf);
+    h += `<div class="card"><h2>${esc(c.name)} <small>投稿予定</small></h2><table class="wrap"><tr><th>媒体</th><th>方式</th><th>次の投稿</th></tr>
+    ${rows.map((s)=>`<tr><td><i class="pf" style="background:${col(s.platform)}"></i>${PF[s.platform][0]}</td><td>${!s.enabled?'<span class="muted">停止</span>':s.auto_publish?"自動公開":s.platform==="youtube"?"自動（非公開）":s.platform==="threads"?"IG連動":esc(s.mode||"")}</td>
+    <td>${!s.enabled?"—":s.next_slot?jst(s.next_slot)+" 枠":s.usual_hours_jst.length?`制作後すぐ（通常 ${s.usual_hours_jst.join("・")}時台）`:"制作後すぐ"}</td></tr>`).join("")}</table>
+    <p class="muted" style="font-size:12px;margin:6px 0 0">待機中の台本 ${c.queue.pending.length} 本${c.queue.review.length?` · 審査待ち ${c.queue.review.length}`:""}${c.queue.pending.length?"：" + c.queue.pending.map((q)=>esc(q.title||q.id)).join(" / "):""}</p></div>`;
+    const m = c.monetization?.platforms || {}; const fs = {};
+    for (const r of c.accounts) if (r.followers!=null) (fs[r.platform] ||= []).push(r);
+    h += `<div class="card"><h2>収益化の進捗 <small>${esc(c.name)}</small></h2>${Object.entries(m).filter(([p])=>F.pf==="all"||p===F.pf).map(([p,x])=>`<div style="margin-bottom:8px"><b style="font-size:13px">${PF[p]?.[0]||esc(p)}</b> <span class="muted" style="font-size:12px">${esc(x.program||"")}</span>
+      ${(x.items||[]).map((it)=>{ const pct = it.now!=null&&it.goal ? Math.min(100,it.now/it.goal*100) : null; let eta="";
+        if (/フォロワー|登録者/.test(it.label) && fs[p]?.length>1){ const s=fs[p].sort((a,b)=>a.date.localeCompare(b.date)); const a=s.at(-1), b=s[Math.max(0,s.length-8)]; const per=(a.followers-b.followers)/Math.max(1,(Date.parse(a.date)-Date.parse(b.date))/864e5); eta = per>0 ? `このペースで約${nf(Math.ceil((it.goal-a.followers)/per))}日` : "増加待ち"; }
+        return `<div style="font-size:13px;margin-top:4px">${esc(it.label)}<div class="bar"><i style="width:${pct??0}%"></i></div><span class="muted" style="font-size:12px">${nf(it.now)} / ${nf(it.goal)}${pct!=null?`（${pct<1?pct.toFixed(2):pct.toFixed(1)}%）`:""} ${eta}</span></div>`; }).join("")}</div>`).join("") || '<p class="muted">データなし</p>'}</div>`;
+  }
+  return h;
+}
+
+/* ---------- shell ---------- */
+function setupFilters(){
+  $("#f-ch").innerHTML = `<option value="all">全チャンネル</option>` + DATA.channels.map((c)=>`<option value="${esc(c.key)}">${esc(c.name.slice(0,8))}</option>`).join("");
+  $("#f-pf").innerHTML = `<option value="all">全媒体</option>` + DATA.platforms.map((p)=>`<option value="${p}">${PF[p]?.[0]||p}</option>`).join("");
+  $("#f-ch").value = F.ch; $("#f-pf").value = F.pf; $("#f-range").value = String(F.range);
+  $("#updated").textContent = "更新 " + jst(DATA.generated_at);
+}
+function render(){
+  const v = {home, videos:videosView, analysis, plan:planView}[TAB]();
+  $("#view").innerHTML = v;
+  document.querySelectorAll("nav button").forEach((b)=>b.classList.toggle("on", b.dataset.tab===TAB));
+  document.querySelectorAll("[data-sort]").forEach((b)=>b.onclick=()=>{SORT=b.dataset.sort; render();});
+  store.set("dash_filters", JSON.stringify({...F, tab:TAB}));
+}
+document.querySelectorAll("nav button").forEach((b)=>b.addEventListener("click",()=>{TAB=b.dataset.tab; render(); window.scrollTo(0,0);}));
+for (const [id,k,num] of [["#f-ch","ch"],["#f-pf","pf"],["#f-range","range",1]]) $(id).addEventListener("change",(e)=>{F[k]=num?Number(e.target.value):e.target.value; render();});
+function applyTheme(t){ if(t) document.documentElement.dataset.theme=t; else delete document.documentElement.dataset.theme; }
+$("#lockbtn").addEventListener("click",()=>{ store.set("dash_key",null); store.set("dash_pw",null); sessionPw=null; DATA=null; $("#app").classList.add("hidden"); $("#lock").classList.remove("hidden"); $("#pw").value=""; $("#lockmsg").textContent=""; });
+$("#f-theme").addEventListener("change",(e)=>{store.set("dash_theme",e.target.value||null); applyTheme(e.target.value);});
+try { const s = JSON.parse(store.get("dash_filters")||"{}"); for (const k of ["ch","pf","range"]) if (s[k]!=null) F[k]=s[k]; if (s.tab) TAB=s.tab; } catch(e){}
+const th = store.get("dash_theme"); if (th){ applyTheme(th); $("#f-theme").value = th; }
+
+/* pull-to-refresh (iOS home-screen apps have none) */
+let y0 = null, pulled = 0;
+addEventListener("touchstart",(e)=>{ y0 = scrollY<=0 ? e.touches[0].clientY : null; },{passive:true});
+addEventListener("touchmove",(e)=>{ if(y0==null) return; pulled=Math.max(0,e.touches[0].clientY-y0); $("#ptr").style.height=Math.min(50,pulled/2)+"px"; $("#ptr").textContent = pulled>120?"↻ 離すと更新":"↓ 引っぱって更新"; },{passive:true});
+addEventListener("touchend",async()=>{ if(y0!=null&&pulled>120){ $("#ptr").textContent="更新中…"; await load(); } y0=null; pulled=0; $("#ptr").style.height="0"; });
+document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible" && DATA && Date.now()-Date.parse(DATA.generated_at)>6*36e5) load(); });
+
+if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(()=>{});
+load();
+</script>
+</body>
+</html>
