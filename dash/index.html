@@ -278,7 +278,8 @@ function issuesCard(){
   const order={error:0,warn:1,info:2}; iss.sort((a,b)=>order[a.level]-order[b.level]);
   const n = iss.filter((i)=>i.level!=="info").length;
   return `<div class="card"><h2>要対応 <small>${n ? `<span class="down">${n}件</span>` : '<span class="up">問題なし</span>'}</small></h2>
-  ${iss.length ? iss.slice(0,12).map((i)=>`<div class="issue lv-${i.level}"><span class="dot"></span><div>${esc(i.text)} <span class="muted">${chans().length>1?"· "+esc(i.ch.name.slice(0,8)):""}</span></div></div>`).join("") + (iss.length>12?`<p class="muted">ほか ${iss.length-12} 件</p>`:"") : '<p class="muted">失敗・保留・投稿エラーはありません</p>'}</div>`;
+  ${iss.length ? iss.slice(0,12).map((i)=>`<div class="issue lv-${i.level}"><span class="dot"></span><div>${esc(i.text)} <span class="muted">${chans().length>1?"· "+esc(i.ch.name.slice(0,8)):""}</span></div></div>`).join("") + (iss.length>12?`<p class="muted">ほか ${iss.length-12} 件</p>`:"") : '<p class="muted">失敗・保留・投稿エラーはありません</p>'}
+  ${n && DATA.update_url ? `<p class="muted" style="font-size:12px">アプリで対応したら <a href="${esc(DATA.update_url)}" target="_blank" rel="noopener noreferrer">今すぐ更新</a>（GitHub で「Run workflow」→ 約2分後に下に引っぱる）。YouTube の公開は開くだけで反映</p>` : ""}</div>`;
 }
 function kpis(){
   const all = allVideos(), now = Date.now(), day = 864e5;
