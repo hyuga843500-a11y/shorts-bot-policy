@@ -328,7 +328,8 @@ async function runUpdate(){
   } catch (e) { UPD.busy = false; say(e.message || String(e)); }
 }
 function issuesCard(){
-  const iss = chans().flatMap((c)=>c.issues.map((i)=>({...i, ch:c}))).filter((i)=>F.pf==="all"||!i.platform||i.platform===F.pf);
+  const iss = (DATA.alerts||[]).map((i)=>({...i, ch:{name:"アフィリエイト"}}))
+    .concat(chans().flatMap((c)=>c.issues.map((i)=>({...i, ch:c})))).filter((i)=>F.pf==="all"||!i.platform||i.platform===F.pf);
   const order={error:0,warn:1,info:2}; iss.sort((a,b)=>order[a.level]-order[b.level]);
   const n = iss.filter((i)=>i.level!=="info").length;
   return `<div class="card"><h2>要対応 <small>${n ? `<span class="down">${n}件</span>` : '<span class="up">問題なし</span>'}</small></h2>
