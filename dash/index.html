@@ -273,13 +273,67 @@ function scatter(points, H=170){ // [{x,y,label,color}]
 const legend = (items) => `<div class="legend">${items.map(([n,c])=>`<span><i class="pf" style="background:${c}"></i>${esc(n)}</span>`).join("")}</div>`;
 
 /* ---------- views ---------- */
+/* One-tap update: starts analytics.yml (numbers + dashboard rebuild) with a GitHub fine-grained token
+   (this repo, Actions read/write only) that lives in this phone's localStorage only — never in the page or data. */
+let UPD = {busy:false, msg:""};
+const ghRepo = () => { const m = /github\.com\/([^/]+\/[^/]+)\/actions/.exec(DATA.update_url||""); return m && m[1]; };
+function updBox(){
+  if (!ghRepo()) return "";
+  const has = !!store.get("gh_dispatch_token");
+  if (!has) return `<div style="margin-top:10px;font-size:13px"><b>ボタンで更新</b> <span class="muted">（最初の1回だけ鍵を登録）</span>
+    <div style="display:flex;gap:6px;margin-top:6px"><input id="ghtok" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_…" style="flex:1;min-width:0;padding:8px;border-radius:10px;border:1px solid var(--line);background:var(--card)">
+    <button onclick="saveTok()">登録</button></div><div class="muted" style="font-size:12px;margin-top:4px">${esc(UPD.msg)}</div></div>`;
+  return `<div style="margin-top:10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+    <button onclick="runUpdate()" ${UPD.busy?"disabled":""}>${UPD.busy?"更新中…":"今すぐ更新"}</button>
+    <span class="muted" style="font-size:12px;flex:1">${esc(UPD.msg || "SNS アプリで対応したら押す（2〜3分）。YouTube の公開は開くだけで反映")}</span>
+    <a href="#" class="muted" style="font-size:12px" onclick="event.preventDefault();if(confirm('この iPhone から更新用の鍵を消しますか？')){store.set('gh_dispatch_token',null);UPD.msg='';render();}">鍵を消す</a></div>`;
+}
+function saveTok(){
+  const v = ($("#ghtok").value||"").trim();
+  if (!/^(github_pat_|ghp_)[A-Za-z0-9_]{20,}$/.test(v)) { UPD.msg = "鍵の形が違います（github_pat_ で始まる文字列）"; render(); return; }
+  store.set("gh_dispatch_token", v); UPD.msg = "登録しました"; render();
+}
+const sleepMs = (ms) => new Promise((r)=>setTimeout(r, ms));
+async function gh(path, opts={}){
+  return fetch("https://api.github.com/repos/" + ghRepo() + path, {...opts, cache:"no-store", headers:{
+    "Authorization":"Bearer " + store.get("gh_dispatch_token"), "Accept":"application/vnd.github+json",
+    "X-GitHub-Api-Version":"2022-11-28", ...(opts.body?{"Content-Type":"application/json"}:{})}});
+}
+async function runUpdate(){
+  if (UPD.busy) return;
+  const say = (m) => { UPD.msg = m; render(); };
+  UPD.busy = true; say("更新を開始しています…");
+  try {
+    const t0 = Date.now() - 60e3, before = DATA.generated_at;
+    const r = await gh("/actions/workflows/analytics.yml/dispatches", {method:"POST", body: JSON.stringify({ref:"main"})});
+    if (r.status === 401) { store.set("gh_dispatch_token", null); throw new Error("鍵が無効か期限切れです。作り直して登録してください"); }
+    if (r.status === 403 || r.status === 404) throw new Error("鍵に権限がありません（Actions: Read and write、youtube-shorts のみ）");
+    if (!r.ok) throw new Error("開始できませんでした（" + r.status + "）");
+    let run = null;
+    for (let i = 0; i < 40; i++) {   // ~6 min: the run itself takes about 1 minute, more if one is queued
+      await sleepMs(i ? 10e3 : 5e3);
+      const l = await gh("/actions/workflows/analytics.yml/runs?event=workflow_dispatch&per_page=5");
+      if (l.ok) run = ((await l.json()).workflow_runs||[]).find((x)=>Date.parse(x.created_at) >= t0) || run;
+      if (run && run.status === "completed") break;
+      say(run ? (run.status === "queued" ? "順番待ち…" : "数字を集めています…") : "開始を待っています…");
+    }
+    if (!run || run.status !== "completed") throw new Error("時間がかかっています。少ししてから下に引っぱってください");
+    if (run.conclusion !== "success") throw new Error("更新が失敗しました（" + run.conclusion + "）");
+    for (let i = 0; i < 18; i++) {   // the public page takes ~1 minute to publish the new data
+      say("新しいデータを待っています…");
+      try { const d = await fetchData(); if (d.generated_at !== before) { DATA = d; UPD.busy = false; UPD.msg = "更新しました"; setupFilters(); render(); liveYoutubeCheck(); return; } } catch (e) {}
+      await sleepMs(10e3);
+    }
+    throw new Error("更新は終わりました。反映まで少しかかるので、あとで下に引っぱってください");
+  } catch (e) { UPD.busy = false; say(e.message || String(e)); }
+}
 function issuesCard(){
   const iss = chans().flatMap((c)=>c.issues.map((i)=>({...i, ch:c}))).filter((i)=>F.pf==="all"||!i.platform||i.platform===F.pf);
   const order={error:0,warn:1,info:2}; iss.sort((a,b)=>order[a.level]-order[b.level]);
   const n = iss.filter((i)=>i.level!=="info").length;
   return `<div class="card"><h2>要対応 <small>${n ? `<span class="down">${n}件</span>` : '<span class="up">問題なし</span>'}</small></h2>
   ${iss.length ? iss.slice(0,12).map((i)=>`<div class="issue lv-${i.level}"><span class="dot"></span><div>${esc(i.text)} <span class="muted">${chans().length>1?"· "+esc(i.ch.name.slice(0,8)):""}</span></div></div>`).join("") + (iss.length>12?`<p class="muted">ほか ${iss.length-12} 件</p>`:"") : '<p class="muted">失敗・保留・投稿エラーはありません</p>'}
-  ${n && DATA.update_url ? `<p class="muted" style="font-size:12px">アプリで対応したら <a href="${esc(DATA.update_url)}" target="_blank" rel="noopener noreferrer">今すぐ更新</a>（GitHub で「Run workflow」→ 約2分後に下に引っぱる）。YouTube の公開は開くだけで反映</p>` : ""}</div>`;
+  ${updBox()}</div>`;
 }
 function kpis(){
   const all = allVideos(), now = Date.now(), day = 864e5;
