@@ -1,5 +1,5 @@
-// App shell cache-first, data network-first (offline shows the last copy). Build: 2026-12-02T15:57:55+00:00
-const CACHE = "dash-2026-12-02T15:57:55+00:00";
+// App shell cache-first, data network-first (offline shows the last copy). Build: 2026-12-02T16:41:42+00:00
+const CACHE = "dash-2026-12-02T16:41:42+00:00";
 const SHELL = ["./", "index.html", "manifest.webmanifest", "apple-touch-icon.png", "icon-192.png", "icon-512.png"];
 
 self.addEventListener("install", (e) => {
