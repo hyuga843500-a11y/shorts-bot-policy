@@ -385,12 +385,13 @@ let SORT = "new";
 function videoRow(v){
   const chips = pfs().filter((p)=>v.posts[p]).map((p)=>{ const post=v.posts[p], vv=val(post,"views"); return `<span class="chip"><i class="pf" style="background:${col(p)}"></i>${nf(vv)}</span>`; }).join("");
   const r = v.review;
-  const keys = ["views","likes","comments","shares","saves","avg_view_percentage"];
-  const kj = {views:"再生",likes:"いいね",comments:"コメ",shares:"シェア",saves:"保存",avg_view_percentage:"視聴率%"};
+  const keys = ["views","likes","comments","shares","saves","avg_view_percentage","avg_sec"];
+  const kj = {views:"再生",likes:"いいね",comments:"コメ",shares:"シェア",saves:"保存",avg_view_percentage:"視聴率%",avg_sec:"平均秒"};
+  const mv = (m,k)=> k!=="avg_sec" ? m?.[k] : m?.avg_view_duration_ms!=null ? Math.round(m.avg_view_duration_ms/100)/10 : m?.avg_view_duration_sec;
   const tables = pfs().filter((p)=>v.posts[p]).map((p)=>{ const post=v.posts[p];
     return `<div style="margin-top:8px"><b style="font-size:13px"><i class="pf" style="background:${col(p)}"></i>${PF[p][0]}</b> <span class="muted" style="font-size:12px">${esc(post.status||"")} · ${jst(post.posted_at)}${post.privacy?` · ${esc(post.privacy)}`:""}</span> ${post.link?`<a href="${esc(post.link)}" target="_blank" rel="noopener noreferrer">開く</a>`:""}
     ${post.error?`<div class="down" style="font-size:12px">${esc(String(post.error).slice(0,160))}</div>`:""}
-    ${!post.metrics||!Object.keys(post.metrics).length ? `<div class="muted" style="font-size:12px">未計測${p==="facebook"||p==="tiktok"?"（この媒体は数値を自動取得していません）":"（投稿24h後に計測）"}</div>` : `<div class="scroll"><table><tr><th></th>${keys.map((k)=>`<th>${kj[k]}</th>`).join("")}</tr>${CP.map((cp)=>`<tr><td>${cp}</td>${keys.map((k)=>`<td>${post.metrics?.[cp]?.[k]!=null?nf(post.metrics[cp][k]):'<span class="muted">—</span>'}</td>`).join("")}</tr>`).join("")}</table></div>`}</div>`; }).join("");
+    ${!post.metrics||!Object.keys(post.metrics).length ? `<div class="muted" style="font-size:12px">未計測${p==="facebook"?"（この媒体は数値を自動取得していません）":"（投稿24h後に計測）"}</div>` : `<div class="scroll"><table><tr><th></th>${keys.map((k)=>`<th>${kj[k]}</th>`).join("")}</tr>${CP.map((cp)=>`<tr><td>${cp}</td>${keys.map((k)=>`<td>${mv(post.metrics?.[cp],k)!=null?nf(mv(post.metrics[cp],k)):'<span class="muted">—</span>'}</td>`).join("")}</tr>`).join("")}</table></div>`}</div>`; }).join("");
   const rv = r ? `<div style="margin-top:8px;font-size:12px">${Object.entries(RUBRIC).map(([k,m])=>`<span class="chip">${RUBRIC_JA[k]} ${r.scores?.[k]??"—"}/${m}</span>`).join(" ")}${r.rounds>1?` <span class="muted">審査${r.rounds}回</span>`:""}</div>` : "";
   return `<details class="video"><summary><div class="t">${esc(v.title||v.id)}</div>
   <div class="meta">${jst(firstPosted(v))} · ${esc(v.ch.name.slice(0,8))} · ${v.duration_sec?Math.round(v.duration_sec)+"秒":""} ${r?`<span class="score ${scoreCls(r.total)}">${r.total}点</span>`:""} ${growthTag(v)}</div>
